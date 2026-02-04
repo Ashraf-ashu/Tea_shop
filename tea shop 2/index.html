@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tea Time - Billing & Menu</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <img
+          src="https://images.pexels.com/photos/230477/pexels-photo-230477.jpeg?auto=compress&cs=tinysrgb&w=150"
+          alt="Tea Time logo"
+          class="brand-logo"
+        />
+        <h1>TEA&nbsp;TIME</h1>
+      </div>
+      <nav class="main-nav">
+        <button class="nav-btn" data-target="menu-section">Menu</button>
+        <button class="nav-btn" data-target="manage-section">Manage Menu</button>
+        <button class="nav-btn" data-target="report-section">Sales Reports</button>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <!-- Menu + Cart -->
+      <section id="menu-section" class="view-section active">
+        <div class="menu-and-cart">
+          <section class="menu-panel">
+            <h2>Menu</h2>
+            <div class="category-filters" id="category-filters"></div>
+            <div class="menu-grid" id="menu-grid"></div>
+          </section>
+
+          <aside class="cart-panel">
+            <h2>Cart</h2>
+            <div id="cart-items" class="cart-items"></div>
+            <div class="cart-summary">
+              <div class="cart-total-row">
+                <span>Total:</span>
+                <span id="cart-total">₹0.00</span>
+              </div>
+              <div class="cart-actions">
+                <button id="clear-cart-btn" class="btn secondary">Clear Cart</button>
+                <button id="pay-now-btn" class="btn primary">Pay Now</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Manage Menu -->
+      <section id="manage-section" class="view-section">
+        <h2>Manage Menu</h2>
+        <div class="manage-layout">
+          <form id="menu-form" class="menu-form">
+            <input type="hidden" id="menu-item-id" />
+
+            <div class="form-row">
+              <label for="item-name">Name</label>
+              <input id="item-name" type="text" required />
+            </div>
+
+            <div class="form-row">
+              <label for="item-category">Category</label>
+              <select id="item-category" required>
+                <option value="">Select category</option>
+                <option value="Tea">Tea</option>
+                <option value="Beverages">Beverages</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Bakery">Bakery</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="item-price">Price (₹)</label>
+              <input id="item-price" type="number" step="0.01" min="0" required />
+            </div>
+
+            <div class="form-row">
+              <label for="item-image-url">Image URL</label>
+              <input
+                id="item-image-url"
+                type="url"
+                placeholder="https://example.com/tea.jpg"
+              />
+            </div>
+
+            <div class="form-row checkbox-row">
+              <label>
+                <input id="item-available" type="checkbox" checked />
+                Available
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn primary" id="save-menu-item-btn">
+                Save Item
+              </button>
+              <button type="button" class="btn secondary" id="reset-menu-form-btn">
+                Clear Form
+              </button>
+            </div>
+          </form>
+
+          <div class="menu-table-wrapper">
+            <table class="menu-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Available</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="menu-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reports -->
+      <section id="report-section" class="view-section">
+        <h2>Sales Reports</h2>
+        <p id="report-period"></p>
+
+        <div class="report-section">
+          <h3>Item-wise Summary</h3>
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Item Name</th>
+                <th>Category</th>
+                <th>Quantity Sold</th>
+                <th>Total Amount</th>
+              </tr>
+            </thead>
+            <tbody id="item-report-body"></tbody>
+          </table>
+        </div>
+
+        <div class="report-section">
+          <h3>Category-wise Summary</h3>
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Total Quantity</th>
+                <th>Total Amount</th>
+              </tr>
+            </thead>
+            <tbody id="category-report-body"></tbody>
+          </table>
+        </div>
+
+        <div class="report-section">
+          <h3>Daily Sales Report (Today)</h3>
+          <p id="daily-report-period"></p>
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Item Name</th>
+                <th>Category</th>
+                <th>Quantity Sold</th>
+                <th>Total Amount</th>
+              </tr>
+            </thead>
+            <tbody id="daily-item-report-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>About Tea Time</h3>
+          <p>
+            Freshly brewed chai, hot filter coffee, and crispy evening snacks.
+            Your neighbourhood stop for a quick and tasty break.
+          </p>
+        </div>
+        <div class="footer-column">
+          <h3>Visit Us</h3>
+          <p>
+            Tea Time<br />
+            12, Main Road, Anna Nagar<br />
+            Chennai - 600040
+          </p>
+        </div>
+        <div class="footer-column">
+          <h3>Stay Connected</h3>
+          <p>
+            Instagram:
+            <a
+              href="https://www.instagram.com/teatime_shop"
+              target="_blank"
+              rel="noopener noreferrer"
+              >@teatime_shop</a
+            >
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Open daily • Morning to Late Evening</span>
+      </div>
+    </footer>
+
+    <!-- Pay Now / QR Modal -->
+    <div id="payment-modal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <h2>Scan & Pay</h2>
+        <p>Scan the QR code below to pay the bill.</p>
+        <div class="qr-wrapper">
+          <img
+            id="qr-image"
+            src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=Tea%20Time%20Payment"
+            alt="Payment QR Code"
+          />
+        </div>
+
+        <div class="bill-preview" id="bill-preview">
+          <!-- Filled dynamically with current cart (also used for printing) -->
+        </div>
+
+        <div class="modal-actions">
+          <button id="print-bill-btn" class="btn secondary">Print Bill</button>
+          <button id="confirm-paid-btn" class="btn primary">Confirm Paid</button>
+          <button id="close-modal-btn" class="btn ghost">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Print-only Bill Container -->
+    <div id="print-bill" class="print-bill">
+      <h1>Tea Time</h1>
+      <p>Thank you for your purchase!</p>
+      <div id="print-bill-details"></div>
+    </div>
+
+    <script src="app.js" defer></script>
+  </body>
+  </html>
+
